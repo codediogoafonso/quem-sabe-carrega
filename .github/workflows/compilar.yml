@@ -26,7 +26,8 @@ jobs:
         if: steps.ha.outputs.feita != 'sim'
         run: |
           pip install -q piper-tts==1.9.2 numpy
-          mkdir -p /tmp/m && python -m piper_tts.download_voices --download-dir /tmp/m "pt_PT-tugão-medium"
+          mkdir -p /tmp/m; U="https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_PT/tug%C3%A3o/medium/pt_PT-tug%C3%A3o-medium.onnx"
+          curl -fsSL "$U" -o /tmp/m/tony.onnx && curl -fsSL "$U.json" -o /tmp/m/tony.onnx.json
           ls -la /tmp/m
           python ferramentas/voz.py "$(ls /tmp/m/*.onnx)" dados/voz.bin
           mkdir /tmp/v && cp dados/voz.bin /tmp/v && echo "${{ steps.ha.outputs.h }}" > /tmp/v/versao.txt
