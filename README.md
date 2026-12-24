@@ -26,13 +26,21 @@ No Windows, F11 alterna o ecrã inteiro.
 
 ## Instalar na Xbox
 
-1. Na Xbox, instala a app **Xbox Dev Mode** da loja e segue os passos para ativar o Developer Mode com a tua conta de programador.
-2. Reinicia em Developer Mode. No Dev Home, ativa o acesso remoto (**Remote Access**) e define um utilizador e uma palavra-passe.
-3. No GitHub, abre **Actions**, escolhe a última compilação com sucesso e descarrega **Xbox**. Extrai o ficheiro.
-4. No browser do computador, abre o endereço que o Dev Home mostra e aceita o aviso do certificado.
-5. Em **My games & apps**, escolhe **Add**. Junta o ficheiro `.msix` (ou `.appx`) e, quando pedir dependências, o ficheiro da pasta `Dependencies\x64`.
-6. No Dev Home, seleciona o jogo, carrega em **View**, abre **View details** e muda **App type** para **Game**. Assim o jogo tem acesso a mais memória e potência.
-7. Abre o jogo.
+**Ativar o Developer Mode (só uma vez)**
+
+1. Cria uma conta de programador individual em <https://storedeveloper.microsoft.com>.
+2. Na Xbox, instala a app **Xbox Dev Mode** da Microsoft Store e abre-a. Aparece um código.
+3. No site indicado no ecrã, entra com a conta de programador e escreve o código. A consola reinicia em Developer Mode.
+4. No Dev Home, abre **Remote Access Settings**, liga **Enable Xbox Device Portal** e escolhe um utilizador e uma palavra-passe. Fica no ecrã um endereço parecido com `https://192.168.1.20:11443`.
+
+**Instalar o jogo (e cada versão nova)**
+
+1. No telemóvel ou no computador, na mesma rede da Xbox, descarrega `QuemSabeCarrega-Xbox.zip` da [última versão](https://github.com/codediogoafonso/quem-sabe-carrega/releases/latest) e extrai-o.
+2. Abre no browser o endereço que a Xbox mostra. O aviso do certificado é normal: continua.
+3. Em **My games & apps**, carrega em **Add** e escolhe `1-QuemSabeCarrega.msix`.
+4. Em **Next**, junta `2-Dependencia-1.appx` e carrega em **Start**.
+5. No Dev Home, seleciona o jogo, carrega em **View**, abre **View details** e muda **App type** para **Game**.
+6. Abre o jogo. Para voltares aos teus outros jogos, usa **Leave developer mode**.
 
 ## Compilar em Linux
 
