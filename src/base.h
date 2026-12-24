@@ -67,5 +67,5 @@ struct Jogo;
 Jogo*criaJogo(Plataforma*);
 void passoJogo(Jogo*,float dt,Comando*comandos,float aspeto,Quadro&q);
 void somJogo(Jogo*,float*estereo,int quadros);// 48 kHz, chamado pela thread de som
-void sementeJogo(Jogo*,uint32_t);bool acabou(Jogo*);std::string resumo(Jogo*);
+void sementeJogo(Jogo*,uint32_t);bool acabou(Jogo*);void jogadoresJogo(Jogo*,std::string&,std::string&);std::string resumo(Jogo*);
 void demoJogo(Jogo*,const char*cena);// salta para uma cena (testes)

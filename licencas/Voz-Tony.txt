@@ -1,0 +1,3 @@
+Voz do Tony gerada com o Piper (https://github.com/OHF-Voice/piper1-gpl), modelo pt_PT-tugão-medium.
+Dados de treino: CC0, segundo a ficha do modelo. O modelo partiu do modelo "lessac", cujos dados de
+origem têm restrições a uso comercial. Antes de vender o jogo, é preciso trocar ou esclarecer esta voz.

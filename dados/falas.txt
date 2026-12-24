@@ -3,15 +3,19 @@ Bem-vindos! Um de vocês sai daqui orgulhoso. O outro lava a loiça.
 Boa noite, Portugal! Boa noite, sala! E boa sorte, que bem precisam.
 Está aberto o concurso mais prestigiado deste sofá!
 Dois concorrentes, um vencedor e zero prémios. O orçamento foi todo para o meu fato.
+Bem-vindos ao programa que prova que a escola serviu para alguma coisa. Ou não.
+Boa noite! Desliguem os telemóveis. Pesquisar as respostas é feio e eu vejo tudo.
 @tema
-{0}, escolhe o tema. Sem pressão. Só estamos todos a ver.
-{0}, a escolha é tua. A culpa também.
-Escolhe bem, {0}. Ou escolhe mal, que eu divirto-me mais.
-Que tema vai ser, {0}? Finge que tens uma estratégia.
+{0}, escolhe o tema. Sem pressão. Só estamos todos a ver.||Escolhe o tema. Sem pressão. Só estamos todos a ver.
+{0}, a escolha é tua. A culpa também.||A escolha é tua. A culpa também.
+Escolhe bem, {0}. Ou escolhe mal, que eu divirto-me mais.||Escolhe bem. Ou escolhe mal, que eu divirto-me mais.
+Que tema vai ser, {0}? Finge que tens uma estratégia.||Que tema vai ser? Finge que tens uma estratégia.
+{0}, escolhe tu. Quem está a perder merece um miminho.||Escolhe tu. Isto hoje é democracia, mais ou menos.
+Vamos lá, {0}. Há temas de que percebes. Deve haver.||Vamos lá. Há temas de que percebes. Deve haver.
 @ronda1
 Primeira ronda: respondem os dois. Quem acertar mais depressa leva mais pontos.
 @ronda2
-Segunda ronda: buzzer! Carreguem em RT ou LT. Só responde o primeiro.
+Segunda ronda: buzzer! Carreguem em RT ou LT. Só responde o primeiro.||Segunda ronda: o botão! Carreguem num gatilho. Só responde o primeiro.
 @ronda3
 Terceira ronda: roubo! Quem acertar primeiro tira pontos ao outro. Adoro esta ronda.
 @ronda4
@@ -21,52 +25,82 @@ A final! Os vossos pontos agora são tempo. E o tempo está a acabar.
 @ambos_certos
 Os dois certos! Vou ter de fazer perguntas a sério.
 Acertaram ambos. Andam a copiar um pelo outro?
-Dois certos. Que casal insuportavelmente culto.
+Dois certos. Que dupla insuportavelmente culta.
 Muito bem os dois. O público está quase acordado.
+Certo e certo. Assim não tem graça nenhuma.
+Os dois acertaram! Alguém lhes deu o guião?
+Empate técnico de inteligência. Não se habituem.
 @ambos_errados
 Os dois errados. Ao menos fazem as coisas juntos.
 Nem um, nem outro. O silêncio teria sido mais digno.
 Duas respostas, zero certas. É preciso talento.
 Ninguém acertou. Vou fingir que não vi.
+Errado e errado. A minha avó sabia esta.
+Falharam os dois. Vamos culpar a pergunta, está bem?
+Que harmonia. Até a errar estão de acordo.
 @certo
-Certo, {0}! Até eu fiquei surpreendido.
-{0} acertou! Alguém verifique a temperatura no inferno.
-Muito bem, {0}! Tens andado a ler etiquetas de champô?
-Correto! {0} está em forma. Mental, entenda-se.
-{0} sabe coisas! Inúteis, mas sabe.
-Certíssimo, {0}. Podes sorrir, mas pouco.
+Certo, {0}! Até eu fiquei surpreendido.||Certo! Até eu fiquei surpreendido.
+{0} acertou! Alguém verifique se está a nevar no Algarve.||Acertou! Alguém verifique se está a nevar no Algarve.
+Muito bem, {0}! Tens andado a ler etiquetas de champô?||Muito bem! Tens andado a ler etiquetas de champô?
+Correto! {0} está em forma. Mental, entenda-se.||Correto! Estás em forma. Mental, entenda-se.
+{0} sabe coisas! Inúteis, mas sabe.||Sabes coisas! Inúteis, mas sabes.
+Certíssimo, {0}. Podes sorrir, mas pouco.||Certíssimo. Podes sorrir, mas pouco.
+Resposta certa, {0}! Guarda bem este momento, pode ser o único.||Resposta certa! Guarda bem este momento, pode ser o único.
+Exatamente, {0}! Tanta cultura e ninguém para te pagar por ela.||Exatamente! Tanta cultura e ninguém para te pagar por ela.
+Certo, {0}. Foi saber ou foi sorte? Não respondas.||Certo. Foi saber ou foi sorte? Não respondas.
+Boa, {0}! O público aplaude. Eu também, por contrato.||Boa! O público aplaude. Eu também, por contrato.
 @certo_dificil
 Acertaste?! Esperem, deixem-me confirmar com o notário.
-{0} acertou numa difícil! Isto foi sorte, mas conta na mesma.
-Impressionante, {0}. Nem eu sabia, e tenho o cartão na mão.
+{0} acertou numa difícil! Isto foi sorte, mas conta na mesma.||Acertou numa difícil! Isto foi sorte, mas conta na mesma.
+Impressionante, {0}. Nem eu sabia, e tenho o cartão na mão.||Impressionante. Nem eu sabia, e tenho o cartão na mão.
+Essa era das más, {0}! Quem és tu e o que fizeste ao concorrente?||Essa era das más! Quem és tu e o que fizeste ao concorrente?
+Extraordinário, {0}! Vou ter de escrever perguntas mais cruéis.||Extraordinário! Vou ter de escrever perguntas mais cruéis.
 @errado
-Errado, {0}. Mas com muita convicção, isso ninguém te tira.
+Errado, {0}. Mas com muita convicção, isso ninguém te tira.||Errado. Mas com muita convicção, isso ninguém te tira.
 Essa foi tão má que o público pediu o dinheiro de volta. E a entrada é grátis.
-Não, {0}. Nem perto. Nem na mesma cidade.
-Errado! {0}, essa resposta vai ficar entre nós. E o país inteiro.
-{0}, há quatro opções. Uma estava certa. Não era essa.
-Que pena, {0}. Por momentos pareceste alguém que sabia.
+Não, {0}. Nem perto. Nem na mesma cidade.||Não. Nem perto. Nem na mesma cidade.
+Errado! {0}, essa resposta vai ficar entre nós. E o país inteiro.||Errado! Essa resposta vai ficar entre nós. E o país inteiro.
+{0}, há quatro opções. Uma estava certa. Não era essa.||Há quatro opções. Uma estava certa. Não era essa.
+Que pena, {0}. Por momentos pareceste alguém que sabia.||Que pena. Por momentos pareceste alguém que sabia.
+Errado, {0}. A resposta certa mandou cumprimentos.||Errado. A resposta certa mandou cumprimentos.
+Não era essa, {0}. Mas adorei a confiança.||Não era essa. Mas adorei a confiança.
+Falhaste, {0}. Queres ligar a um amigo? Não dá, é só para teres pena.||Falhaste. Queres ligar a um amigo? Não dá, era só para teres esperança.
+Ai, {0}. Os teus professores estão a ver isto.||Ai, ai. Os teus professores estão a ver isto.
 @errado_rapido
-{0} carregou depressa. Pensar é que foi mais devagar.
-Que reflexos, {0}! Agora só falta o resto do cérebro.
-Muito rápido, {0}. E muito errado.
+{0} carregou depressa. Pensar é que foi mais devagar.||Carregaste depressa. Pensar é que foi mais devagar.
+Que reflexos, {0}! Agora só falta o resto do cérebro.||Que reflexos! Agora só falta o resto do cérebro.
+Muito rápido, {0}. E muito errado.||Muito rápido. E muito errado.
+O dedo sabia, {0}. A cabeça é que não.||O dedo sabia. A cabeça é que não.
 @tempo
 Acabou o tempo! Isto era um concurso, não uma sesta.
 Tempo! Vou mandar fazer relógios maiores.
 Ninguém? O silêncio também não é resposta.
+Acabou! Já vi caracóis mais despachados.
+Tempo esgotado. Estavam a pensar ou a dormir?
 @roubo
-{0} roubou! E sem um pingo de remorso.
-Mãos ao ar, isto é um roubo! Obrigado, {0}.
-{0} levou os pontos. Hoje alguém dorme no sofá.
+{0} roubou! E sem um pingo de remorso.||Roubou! E sem um pingo de remorso.
+Mãos ao ar, isto é um roubo! Obrigado, {0}.||Mãos ao ar, isto é um roubo!
+{0} levou os pontos. Hoje alguém dorme no sofá.||Lá se foram os pontos. Hoje alguém dorme no sofá.
+{0} meteu a mão no bolso do outro. Que classe.||Mão no bolso do outro. Que classe.
+Roubo consumado, {0}! A amizade é que ficou a perder.||Roubo consumado! O amor é que ficou a perder.
 @bum
-BUM! {0} ficou sem pontos e sem sobrancelhas.
-Rebentou nas mãos de {0}. Que timing maravilhoso.
-Bum! {0}, isso nas mãos era para passar, não para guardar.
+BUM! {0} ficou sem pontos e sem sobrancelhas.||Bum! Menos pontos e menos sobrancelhas.
+Rebentou nas mãos de {0}. Que timing maravilhoso.||Rebentou. Que momento maravilhoso.
+Bum! {0}, isso nas mãos era para passar, não para guardar.||Bum! Isso era para passar, não para guardar.
+Que estrondo! {0}, estás bem? Era só por educação.||Que estrondo! Estás bem? Era só por educação.
 @empate
 Estão empatados! Alguém faça alguma coisa, que isto está romântico demais.
+Empate! Que emoção. Quase que me levantava, se não estivesse já de pé.
 @lider
-{0} vai à frente. Mas eu já vi quedas mais altas.
+{0} vai à frente. Mas eu já vi quedas mais altas.||Já temos alguém à frente. Mas eu já vi quedas mais altas.
+{0} lidera. O outro está a guardar o melhor para o fim. Esperemos.||Temos um líder. O outro está a guardar o melhor para o fim. Esperemos.
+Vantagem para {0}. A loiça começa a ter dono.||A vantagem está definida. E a loiça começa a ter dono.
 @vitoria
-{0} ganhou! O outro fica com a loiça.
-Temos um vencedor: {0}! Peço uma salva de palmas e um pano da loiça.
-Vitória de {0}! O resto do sofá está em choque.
+{0} ganhou! O outro fica com a loiça.||Temos vitória! O outro fica com a loiça.
+Temos um vencedor: {0}! Peço uma salva de palmas e um pano da loiça.||Temos um vencedor! Peço uma salva de palmas e um pano da loiça.
+Vitória de {0}! O resto do sofá está em choque.||Que vitória! O resto do sofá está em choque.
+Parabéns, {0}! O prémio é teres razão até amanhã.||Parabéns! O prémio é teres razão até amanhã.
+@anulada
+Pergunta anulada. O estagiário que a escreveu já foi despedido.
+Anulada! Vamos fingir que isto nunca aconteceu.
+Têm razão, anula-se. Mas olhem que eu tenho sentimentos.

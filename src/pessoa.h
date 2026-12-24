@@ -39,11 +39,11 @@ static const PoseDef POSES[]={
  {{{-.2f,1.1f,.36f},{-1,-.6f,-.2f},{.1f,.3f,1},{.9f,.3f,0},1},{{.2f,1.1f,.36f},{1,-.6f,-.2f},{-.1f,.3f,1},{-.9f,.3f,0},1}}};
 static const char*MAOS[]={"relax","aberta","punho","aponta","cartao"};
 struct Boneco{
-  Visual v;bool tony=false;Pose pose=RELAX;Cara cara=NORMAL;bool fala=false,cartao=false;V3 olha{0,0,0};// olha: x,y do olhar; z: inclinação
+  Visual v;bool tony=false;Pose pose=RELAX;Cara cara=NORMAL;float nivel=-1;bool fala=false,cartao=false;V3 olha{0,0,0};// olha: x,y do olhar; z: inclinação
   V3 pos;float ry=0,salto=0;Braco a[2];float tp=0,pisca=2,vira=0;int boca=0;float tb=0;uint32_t s=1;V3 cab;bool novo=true;
   float al(){s=s*1664525u+1013904223u;return(float)(s>>8)/16777216.f;}
   void passo(float dt,float t){const PoseDef&p=POSES[pose];float k=novo?1:1-std::exp(-dt*9);const Braco*o[2]={&p.r,&p.l};for(int i=0;i<2;i++){a[i].w=mix(a[i].w,o[i]->w,k);a[i].h=mix(a[i].h,o[i]->h,k);V3 d=o[i]->d;if(comp(d)<.01f)d={i?.05f:-.05f,-1,.12f};a[i].d=mix(a[i].d,norm(d),k);a[i].p=mix(a[i].p,norm(o[i]->p),k);a[i].mao=o[i]->mao;}novo=false;
-    pisca-=dt;if(pisca<-.11f)pisca=1.6f+al()*3.2f;tb-=dt;if(fala){if(tb<0){tb=.07f+al()*.07f;boca=al()<.3f?0:al()<.55f?1:2;}}else boca=0;V3 alvo=olha;if(fala){alvo.x+=.10f*std::sin(t*1.7f);alvo.y+=.07f*std::sin(t*3.1f);}cab=mix(cab,alvo,1-std::exp(-dt*7));}
+    pisca-=dt;if(pisca<-.11f)pisca=1.6f+al()*3.2f;tb-=dt;if(fala){if(tb<0){tb=nivel>=0?.055f:.07f+al()*.07f;boca=nivel>=0?(nivel<.028f?0:nivel<.085f?1:2):al()<.3f?0:al()<.55f?1:2;}}else boca=0;V3 alvo=olha;if(fala){alvo.x+=.10f*std::sin(t*1.7f);alvo.y+=.07f*std::sin(t*3.1f);}cab=mix(cab,alvo,1-std::exp(-dt*7));}
   static V3 ik(V3 S,V3 W,float l1,float l2,V3 h,V3&E){V3 d=W-S;float L=std::min(comp(d),(l1+l2)*.995f);d=norm(d);V3 W2=S+d*L;float A=(l1*l1-l2*l2+L*L)/(2*L),H=std::sqrt(std::max(0.f,l1*l1-A*A));V3 p=norm(h-d*dot(h,d));E=S+d*A+p*H;return W2;}
   void desenha(Quadro&q,Modelos&m,float t,float esc=1.55f){int f=tony?0:v.f;float e=esc*(f?.95f:1);float fase=t+(tony?0:pos.x);
     M4 mundo=mover({pos.x,pos.y+salto,pos.z})*rodY(ry)*escala(e);float resp=std::sin(fase*1.9f);V3 piv{0,1.0f,0};float inc=.012f*std::sin(fase*.9f)+(pose==FESTA?.05f*std::sin(t*9):0);M4 tr=mover(piv+V3{0,resp*.0025f,0})*rodY(.05f*std::sin(fase*.6f)+(fala?.05f*std::sin(t*2.3f):0))*rodZ(inc)*rodX(.01f*resp+(cara==TRISTE?.07f:0))*mover(piv*-1);

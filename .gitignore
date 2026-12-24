@@ -6,3 +6,4 @@
 *.exe
 jogo.sav
 src/sombras_*.h
+dados/voz.bin

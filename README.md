@@ -7,6 +7,7 @@ Concurso de perguntas para dois jogadores, para Xbox (Developer Mode) e Windows.
 | `src/jogo.cpp` | Regras, rondas, ecrãs e câmaras |
 | `src/pessoa.h` | Personagens, poses e personalização |
 | `src/som.h` | Efeitos e música, feitos por síntese |
+| `ferramentas/voz.py` | Gera a voz do Tony com o Piper (corre no GitHub) |
 | `src/dx11.h`, `src/sombras.hlsl` | Desenho em DirectX 11 |
 | `src/uwp.cpp`, `xbox/` | Aplicação para a Xbox |
 | `src/win32.cpp` | Aplicação para Windows |
@@ -20,6 +21,7 @@ Concurso de perguntas para dois jogadores, para Xbox (Developer Mode) e Windows.
 | Respostas X, Y, A, B | X, Y, A, B | 1, 2, 3, 4 | 7, 8, 9, 0 |
 | Buzzer | RT ou LT | Espaço | Enter |
 | Navegar | Direcional ou manípulo | W, A, S, D | Setas |
+| Anular uma pergunta duvidosa | View | Backspace | Backspace |
 | Pausa | Menu | Esc | Esc |
 
 No Windows, F11 alterna o ecrã inteiro.

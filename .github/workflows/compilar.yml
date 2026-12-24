@@ -1,15 +1,47 @@
 name: Compilar
 on:
   push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ver se a voz já está feita
+        id: ha
+        run: |
+          H=$(cat dados/falas.txt dados/perguntas.bin ferramentas/voz.py | sha256sum | cut -c1-16)
+          echo "h=$H" >> $GITHUB_OUTPUT
+          if git fetch -q --depth 1 origin voz && [ "$(git show FETCH_HEAD:versao.txt)" = "$H" ]; then
+            git show FETCH_HEAD:voz.bin > dados/voz.bin; echo "feita=sim" >> $GITHUB_OUTPUT
+          fi
+      - uses: actions/setup-python@v5
+        if: steps.ha.outputs.feita != 'sim'
+        with: { python-version: '3.12' }
+      - name: Gerar a voz do Tony
+        if: steps.ha.outputs.feita != 'sim'
+        run: |
+          pip install -q piper-tts==1.9.2 numpy
+          mkdir -p /tmp/m && python -m piper_tts.download_voices --download-dir /tmp/m "pt_PT-tugão-medium"
+          ls -la /tmp/m
+          python ferramentas/voz.py "$(ls /tmp/m/*.onnx)" dados/voz.bin
+          mkdir /tmp/v && cp dados/voz.bin /tmp/v && echo "${{ steps.ha.outputs.h }}" > /tmp/v/versao.txt
+          cd /tmp/v && git init -q -b voz && git add . && git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Voz do Tony"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" voz
+      - uses: actions/upload-artifact@v4
+        with: { name: voz, path: dados/voz.bin, retention-days: 5 }
   compilar:
+    needs: voz
     runs-on: windows-2025
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: voz, path: dados }
       - name: Preparar os efeitos gráficos
         shell: pwsh
         run: |
