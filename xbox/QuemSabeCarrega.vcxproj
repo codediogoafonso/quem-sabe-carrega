@@ -34,7 +34,7 @@
       <CompileAsWinRT>false</CompileAsWinRT>
       <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
-    <Link><AdditionalDependencies>d3d11.lib;dxgi.lib;xaudio2.lib;WindowsApp.lib;%(AdditionalDependencies)</AdditionalDependencies></Link>
+    <Link><GenerateWindowsMetadata>false</GenerateWindowsMetadata><AdditionalDependencies>d3d11.lib;dxgi.lib;xaudio2.lib;WindowsApp.lib;%(AdditionalDependencies)</AdditionalDependencies></Link>
   </ItemDefinitionGroup>
   <ItemGroup><ClCompile Include="..\src\jogo.cpp" /><ClCompile Include="..\src\uwp.cpp" /></ItemGroup>
   <ItemGroup><AppxManifest Include="Package.appxmanifest"><SubType>Designer</SubType></AppxManifest></ItemGroup>
