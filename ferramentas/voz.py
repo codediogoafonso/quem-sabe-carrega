@@ -74,7 +74,7 @@ def main(modelo, saida):
     from piper_tts import PiperVoice, SynthesisConfig
     voz = PiperVoice.load(modelo)
     assert voz.config.sample_rate == 22050
-    cfg = SynthesisConfig(length_scale=1.02, sentence_silence=0.18)
+    cfg = SynthesisConfig(length_scale=1.22, sentence_silence=0.25)
     partes, tabela, pos, total = [], [], 0, 0
     vistos = set()
     for chave, diz in textos():
