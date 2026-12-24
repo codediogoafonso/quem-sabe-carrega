@@ -1,0 +1,72 @@
+@abertura
+Bem-vindos! Um de vocês sai daqui orgulhoso. O outro lava a loiça.
+Boa noite, Portugal! Boa noite, sala! E boa sorte, que bem precisam.
+Está aberto o concurso mais prestigiado deste sofá!
+Dois concorrentes, um vencedor e zero prémios. O orçamento foi todo para o meu fato.
+@tema
+{0}, escolhe o tema. Sem pressão. Só estamos todos a ver.
+{0}, a escolha é tua. A culpa também.
+Escolhe bem, {0}. Ou escolhe mal, que eu divirto-me mais.
+Que tema vai ser, {0}? Finge que tens uma estratégia.
+@ronda1
+Primeira ronda: respondem os dois. Quem acertar mais depressa leva mais pontos.
+@ronda2
+Segunda ronda: buzzer! Carreguem em RT ou LT. Só responde o primeiro.
+@ronda3
+Terceira ronda: roubo! Quem acertar primeiro tira pontos ao outro. Adoro esta ronda.
+@ronda4
+Quarta ronda: a bomba! Acertem para a passar. Quem ficar com ela... bem, vão ver.
+@final
+A final! Os vossos pontos agora são tempo. E o tempo está a acabar.
+@ambos_certos
+Os dois certos! Vou ter de fazer perguntas a sério.
+Acertaram ambos. Andam a copiar um pelo outro?
+Dois certos. Que casal insuportavelmente culto.
+Muito bem os dois. O público está quase acordado.
+@ambos_errados
+Os dois errados. Ao menos fazem as coisas juntos.
+Nem um, nem outro. O silêncio teria sido mais digno.
+Duas respostas, zero certas. É preciso talento.
+Ninguém acertou. Vou fingir que não vi.
+@certo
+Certo, {0}! Até eu fiquei surpreendido.
+{0} acertou! Alguém verifique a temperatura no inferno.
+Muito bem, {0}! Tens andado a ler etiquetas de champô?
+Correto! {0} está em forma. Mental, entenda-se.
+{0} sabe coisas! Inúteis, mas sabe.
+Certíssimo, {0}. Podes sorrir, mas pouco.
+@certo_dificil
+Acertaste?! Esperem, deixem-me confirmar com o notário.
+{0} acertou numa difícil! Isto foi sorte, mas conta na mesma.
+Impressionante, {0}. Nem eu sabia, e tenho o cartão na mão.
+@errado
+Errado, {0}. Mas com muita convicção, isso ninguém te tira.
+Essa foi tão má que o público pediu o dinheiro de volta. E a entrada é grátis.
+Não, {0}. Nem perto. Nem na mesma cidade.
+Errado! {0}, essa resposta vai ficar entre nós. E o país inteiro.
+{0}, há quatro opções. Uma estava certa. Não era essa.
+Que pena, {0}. Por momentos pareceste alguém que sabia.
+@errado_rapido
+{0} carregou depressa. Pensar é que foi mais devagar.
+Que reflexos, {0}! Agora só falta o resto do cérebro.
+Muito rápido, {0}. E muito errado.
+@tempo
+Acabou o tempo! Isto era um concurso, não uma sesta.
+Tempo! Vou mandar fazer relógios maiores.
+Ninguém? O silêncio também não é resposta.
+@roubo
+{0} roubou! E sem um pingo de remorso.
+Mãos ao ar, isto é um roubo! Obrigado, {0}.
+{0} levou os pontos. Hoje alguém dorme no sofá.
+@bum
+BUM! {0} ficou sem pontos e sem sobrancelhas.
+Rebentou nas mãos de {0}. Que timing maravilhoso.
+Bum! {0}, isso nas mãos era para passar, não para guardar.
+@empate
+Estão empatados! Alguém faça alguma coisa, que isto está romântico demais.
+@lider
+{0} vai à frente. Mas eu já vi quedas mais altas.
+@vitoria
+{0} ganhou! O outro fica com a loiça.
+Temos um vencedor: {0}! Peço uma salva de palmas e um pano da loiça.
+Vitória de {0}! O resto do sofá está em choque.

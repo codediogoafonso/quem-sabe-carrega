@@ -1,0 +1,40 @@
+name: Compilar
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  compilar:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar os efeitos gráficos
+        shell: pwsh
+        run: |
+          $fxc = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\10.*\x64\fxc.exe" | Sort-Object FullName | Select-Object -Last 1
+          foreach ($e in @(@('vs3','vs_4_0'),@('fs3','ps_4_0'),@('vsu','vs_4_0'),@('fsu','ps_4_0'))) {
+            & $fxc.FullName /nologo /O3 /T $e[1] /E $e[0] /Vn "g_$($e[0])" /Fh "src\sombras_$($e[0]).h" src\sombras.hlsl
+            if ($LASTEXITCODE) { exit 1 }
+          }
+      - name: Versão para Windows
+        shell: pwsh
+        run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
+          cmd /c "`"$vs\VC\Auxiliary\Build\vcvars64.bat`" && cl /nologo /std:c++17 /O2 /MT /EHsc /utf-8 /D_CRT_SECURE_NO_WARNINGS src\jogo.cpp src\win32.cpp /Fe:QuemSabeCarrega.exe /link d3d11.lib dxgi.lib d3dcompiler.lib xinput.lib xaudio2.lib ole32.lib user32.lib uuid.lib dxguid.lib"
+          if ($LASTEXITCODE) { exit 1 }
+          New-Item -ItemType Directory pc | Out-Null
+          Copy-Item QuemSabeCarrega.exe pc; Copy-Item dados pc -Recurse; Copy-Item licencas pc -Recurse
+          & pc\QuemSabeCarrega.exe --cena revela --t 3 --foto pc_teste.ppm
+          if ($LASTEXITCODE) { exit 1 }
+      - name: Versão para a Xbox
+        shell: pwsh
+        run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
+          $c = New-SelfSignedCertificate -Type Custom -Subject "CN=QuemSabeCarrega" -KeyUsage DigitalSignature -CertStoreLocation "Cert:\CurrentUser\My" -TextExtension @("2.5.29.37={text}1.3.6.1.5.5.7.3.3","2.5.29.19={text}")
+          & "$vs\MSBuild\Current\Bin\MSBuild.exe" xbox\QuemSabeCarrega.vcxproj /m /v:m /p:Configuration=Release /p:Platform=x64 /p:AppxPackageSigningEnabled=true /p:PackageCertificateThumbprint=$($c.Thumbprint)
+          if ($LASTEXITCODE) { exit 1 }
+          Get-ChildItem saida -Recurse | Select-Object FullName, Length
+      - uses: actions/upload-artifact@v4
+        with: { name: Xbox, path: saida }
+      - uses: actions/upload-artifact@v4
+        with: { name: Windows, path: pc }

@@ -1,0 +1,8 @@
+/jogo
+/saida
+/pc
+*.ppm
+*.obj
+*.exe
+jogo.sav
+src/sombras_*.h

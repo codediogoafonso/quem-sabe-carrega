@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10" xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest" xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10" IgnorableNamespaces="uap mp">
+  <Identity Name="QuemSabeCarrega" Publisher="CN=QuemSabeCarrega" Version="0.1.0.0" />
+  <mp:PhoneIdentity PhoneProductId="6f0c1f5e-5b0e-4c55-9d0a-6a1c7a3e9b11" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
+  <Properties>
+    <DisplayName>Quem sabe, carrega!</DisplayName>
+    <PublisherDisplayName>Quem sabe, carrega!</PublisherDisplayName>
+    <Logo>Imagens\StoreLogo.png</Logo>
+  </Properties>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Universal" MinVersion="10.0.17763.0" MaxVersionTested="10.0.22621.0" />
+  </Dependencies>
+  <Resources><Resource Language="pt-PT" /></Resources>
+  <Applications>
+    <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="QuemSabeCarrega.App">
+      <uap:VisualElements DisplayName="Quem sabe, carrega!" Description="Concurso de perguntas para dois" BackgroundColor="#2A1258" Square150x150Logo="Imagens\Logo150.png" Square44x44Logo="Imagens\Logo44.png">
+        <uap:DefaultTile Wide310x150Logo="Imagens\Wide.png" />
+        <uap:SplashScreen Image="Imagens\Splash.png" BackgroundColor="#2A1258" />
+      </uap:VisualElements>
+    </Application>
+  </Applications>
+</Package>
