@@ -31,6 +31,7 @@ jobs:
       - name: Versão para a Xbox
         shell: pwsh
         run: |
+          (Get-Content xbox\Package.appxmanifest -Raw).Replace('Version="0.1.0.0"', 'Version="0.1.${{ github.run_number }}.0"') | Set-Content xbox\Package.appxmanifest -Encoding utf8
           $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
           $c = New-SelfSignedCertificate -Type Custom -Subject "CN=QuemSabeCarrega" -KeyUsage DigitalSignature -CertStoreLocation "Cert:\CurrentUser\My" -TextExtension @("2.5.29.37={text}1.3.6.1.5.5.7.3.3","2.5.29.19={text}")
           & "$vs\MSBuild\Current\Bin\MSBuild.exe" xbox\QuemSabeCarrega.vcxproj /m /v:m /p:Configuration=Release /p:Platform=x64 /p:AppxPackageSigningEnabled=true /p:PackageCertificateThumbprint=$($c.Thumbprint)
@@ -55,3 +56,19 @@ jobs:
         with: { name: Xbox, path: saida }
       - uses: actions/upload-artifact@v4
         with: { name: Windows, path: pc }
+      - name: Página de descargas
+        if: github.ref == 'refs/heads/main'
+        shell: pwsh
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          New-Item -ItemType Directory pronto\Xbox | Out-Null
+          $pasta = (Get-ChildItem saida -Directory | Select-Object -First 1).FullName
+          Copy-Item (Get-ChildItem "$pasta\*.msix").FullName pronto\Xbox\1-QuemSabeCarrega.msix
+          $n = 0
+          Get-ChildItem "$pasta\Dependencies\x64" -File | ForEach-Object { $n++; Copy-Item $_.FullName "pronto\Xbox\2-Dependencia-$n$($_.Extension)" }
+          Get-ChildItem pronto\Xbox | Select-Object Name, Length
+          Compress-Archive pronto\Xbox\* QuemSabeCarrega-Xbox.zip
+          Compress-Archive pc\* QuemSabeCarrega-Windows.zip
+          $v = "v0.1.${{ github.run_number }}"
+          gh release create $v QuemSabeCarrega-Xbox.zip QuemSabeCarrega-Windows.zip --target ${{ github.sha }} --title "Quem sabe, carrega! $v" --notes "**Xbox:** descarrega QuemSabeCarrega-Xbox.zip e segue o guia do README.`n`n**Windows:** descarrega QuemSabeCarrega-Windows.zip, extrai tudo e abre QuemSabeCarrega.exe."
+          if ($LASTEXITCODE) { exit 1 }
