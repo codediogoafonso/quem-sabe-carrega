@@ -2,6 +2,8 @@ name: Compilar
 on:
   push:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   compilar:
     runs-on: windows-2025
@@ -34,6 +36,21 @@ jobs:
           & "$vs\MSBuild\Current\Bin\MSBuild.exe" xbox\QuemSabeCarrega.vcxproj /m /v:m /p:Configuration=Release /p:Platform=x64 /p:AppxPackageSigningEnabled=true /p:PackageCertificateThumbprint=$($c.Thumbprint)
           if ($LASTEXITCODE) { exit 1 }
           Get-ChildItem saida -Recurse | Select-Object FullName, Length
+          Export-Certificate -Cert $c -FilePath teste.cer | Out-Null
+      - name: Abrir a aplicação instalada
+        shell: pwsh
+        run: |
+          Import-Certificate -FilePath teste.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
+          $pasta = (Get-ChildItem saida -Directory | Select-Object -First 1).FullName
+          $dep = Get-ChildItem "$pasta\Dependencies\x64" -File | Where-Object { $_.Extension -in '.appx','.msix' } | ForEach-Object FullName
+          Add-AppxPackage -Path (Get-ChildItem "$pasta\*.msix").FullName -DependencyPath $dep
+          $a = Get-AppxPackage QuemSabeCarrega
+          Start-Process "shell:AppsFolder\$($a.PackageFamilyName)!App"
+          Start-Sleep 20
+          $p = Get-Process QuemSabeCarrega -ErrorAction SilentlyContinue
+          if ($p) { "A correr: CPU $($p.CPU) s, memória $([int]($p.WorkingSet64/1MB)) MB" } else { "NÃO ESTÁ A CORRER" }
+          Get-WinEvent -FilterHashtable @{LogName='Application';StartTime=(Get-Date).AddMinutes(-2)} -ErrorAction SilentlyContinue | Where-Object { $_.Message -match 'QuemSabe' } | Select-Object -First 3 | Format-List TimeCreated, Message
+          Get-WinEvent -LogName 'Microsoft-Windows-TWinUI/Operational' -MaxEvents 8 -ErrorAction SilentlyContinue | Where-Object { $_.Message -match 'QuemSabe' } | Format-List Message
       - uses: actions/upload-artifact@v4
         with: { name: Xbox, path: saida }
       - uses: actions/upload-artifact@v4
